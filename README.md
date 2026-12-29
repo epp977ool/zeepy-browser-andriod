@@ -7,3 +7,5 @@ GitHub builds it: open **Actions**, then **Build Android**. The APK is under Art
 - `app/`: the app
 - `chrome-extensions/`: Chrome extensions to convert and build in
 - `convert.mjs`: does the converting
+
+tbh i m still working on it to ensure the browser feature that works on dekstop or laptops works here too

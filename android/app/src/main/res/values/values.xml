@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zeepy</string>
+    <color name="back">#15171c</color>
+    <style name="Zeepy" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/back</item>
+        <item name="android:colorPrimary">#15171c</item>
+        <item name="android:colorAccent">#ffb454</item>
+        <item name="android:alertDialogTheme">@style/Box</item>
+    </style>
+    <style name="Box" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#ffb454</item>
+        <item name="android:colorBackground">#20232a</item>
+    </style>
+</resources>

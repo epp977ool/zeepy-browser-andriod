@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+
+def key = System.getenv('ZEEPY_KEY_FILE')
+
+android {
+    namespace = 'io.github.epp977ool.zeepy'
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+    defaultConfig {
+        applicationId = 'io.github.epp977ool.zeepy'
+        minSdk = 29
+        targetSdk = 37
+        versionCode = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+        versionName = '0.1.0'
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        if (key) {
+            own {
+                storeFile = file(key)
+                storePassword = System.getenv('ZEEPY_KEY_PASSWORD')
+                keyAlias = 'zeepy'
+                keyPassword = System.getenv('ZEEPY_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = key ? signingConfigs.own : signingConfigs.debug
+        }
+    }
+    // Extensions use folders that start with _, which Android leaves out by default.
+    androidResources {
+        ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        noCompress += 'ja'
+    }
+    lint { checkReleaseBuilds = false }
+}
+
+dependencies {
+    // Firefox's engine. Phones from about 2017 on are all 64-bit ARM.
+    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:162.0.20261218144139'
+}
